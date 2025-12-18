@@ -1,0 +1,7 @@
+{
+  "name": "Tata Consultancy Services",
+  "description": "A high-performance 3D particle system controlled by real-time hand gestures. Use your hands to expand and contract complex geometries like hearts, flowers, and Buddha silhouettes using MediaPipe hand tracking and Three.js.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
