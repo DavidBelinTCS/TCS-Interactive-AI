@@ -46,10 +46,10 @@ export const useHandTracking = () => {
       });
 
       hands.setOptions({
-        maxNumHands: 2, // Enable two-hand tracking
+        maxNumHands: 2,
         modelComplexity: 1,
-        minDetectionConfidence: 0.5,
-        minTrackingConfidence: 0.5,
+        minDetectionConfidence: 0.7, // Increased confidence for stability
+        minTrackingConfidence: 0.7,
       });
 
       hands.onResults((results: any) => {
@@ -84,9 +84,13 @@ export const useHandTracking = () => {
             const tDist = Math.sqrt(Math.pow(thumb0.x - thumb1.x, 2) + Math.pow(thumb0.y - thumb1.y, 2));
             const iDist = Math.sqrt(Math.pow(index0.x - index1.x, 2) + Math.pow(index0.y - index1.y, 2));
 
-            // Heuristic for heart shape: tips are close to each other
-            if (tDist < 0.12 && iDist < 0.12) {
-              isHeart = true;
+            // Heuristic for heart shape: 
+            // 1. Tips must be very close (Threshold reduced from 0.12 to 0.06)
+            // 2. Index tips must be above thumb tips (Screen Y is inverted, so index.y < thumb.y)
+            if (tDist < 0.06 && iDist < 0.06) {
+              if (index0.y < thumb0.y - 0.05 && index1.y < thumb1.y - 0.05) {
+                isHeart = true;
+              }
             }
           }
 

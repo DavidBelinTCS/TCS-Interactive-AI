@@ -36,7 +36,7 @@ const App: React.FC = () => {
     const updateInspiration = async () => {
       if (handData.isActive) {
         const text = await getParticleInspiration(template, handData.distance);
-        setInspiration(text || "");
+        setInspiration(text || "Tata Consultancy Services");
       }
     };
     
@@ -65,7 +65,7 @@ const App: React.FC = () => {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
           <div className="text-center">
             <div className="w-16 h-16 border-4 border-white/20 border-t-white rounded-full animate-spin mx-auto mb-4" />
-            <h2 className="text-white font-outfit text-xl tracking-widest uppercase">Initialising Lumina</h2>
+            <h2 className="text-white font-outfit text-xl tracking-widest uppercase">Initialising TCS</h2>
             <p className="text-gray-500 text-sm mt-2">Loading tracking and brand assets...</p>
           </div>
         </div>
